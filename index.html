@@ -25,17 +25,18 @@ color:#484F58;letter-spacing:.02em}
 .idioma{margin-top:1.8rem;font:inherit;font-size:.85rem;font-weight:700;color:#8B949E;background:transparent;
 border:1px solid #30363D;border-radius:.5rem;padding:.45rem .9rem;cursor:pointer}
 .idioma:hover{color:#C9D1D9;border-color:#484F58}
+.idioma[hidden]{display:none}
 </style>
 </head>
 <body>
 <main class="caja">
   <div class="codigo">503</div>
-  <div class="estado" id="estado"></div>
-  <h1 id="titulo"></h1>
-  <p id="cuerpo"></p>
-  <p class="plazo" id="plazo"></p>
+  <div class="estado" id="estado">Error de proyecto</div>
+  <h1 id="titulo">Sitio en construcción</h1>
+  <p id="cuerpo">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.</p>
+  <p class="plazo" id="plazo">Entre 5 y 6 días</p>
   <p class="registro">data processing: fault detected / deploy halted</p>
-  <button class="idioma" id="idioma" type="button"></button>
+  <button class="idioma" id="idioma" type="button" hidden>English</button>
 </main>
 <script>
 (function(){
@@ -67,7 +68,9 @@ border:1px solid #30363D;border-radius:.5rem;padding:.45rem .9rem;cursor:pointer
     document.getElementById('plazo').textContent = x.plazo;
     document.getElementById('idioma').textContent = x.idioma;
   }
-  document.getElementById('idioma').addEventListener('click', function(){
+  var bot = document.getElementById('idioma');
+  bot.hidden = false;
+  bot.addEventListener('click', function(){
     try { localStorage.setItem(LL, en() ? '0' : '1'); } catch(e){}
     pintar();
   });
